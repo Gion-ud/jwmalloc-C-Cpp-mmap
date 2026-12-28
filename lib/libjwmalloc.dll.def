@@ -1,0 +1,6 @@
+EXPORTS
+    _jw_malloc_free_head_chunk @1
+    _jw_malloc_heap_end @2
+    _jw_malloc_heap_start @3
+    jw_malloc_create @4
+    jw_malloc_destroy @5
