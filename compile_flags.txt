@@ -2,7 +2,9 @@
 -Iinclude-win32
 -Isrc
 
--Ijwcxx/include
+-Ijwcxx/jwcxx-core/include
+-Ijwcxx/jwstrm-core/include
+-Ijwcxx/jwcxx-utils/include
 -Ijwcxx/include-win32
 
 -IC:/msys64/ucrt64/include

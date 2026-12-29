@@ -6,6 +6,10 @@ extern "C" {
 
 #include <jw/types.h>
 #include <jw/interface.h>
+#include <jwobj/objbase.h>
+
+#ifndef __cplusplus
+#endif
 
 typedef struct _jw_malloc_iface_t jw_malloc_iface_t;
 
@@ -20,16 +24,15 @@ JWMALLOC_EXPORT jw_malloc_iface_t *
 
 JWMALLOC_EXPORT void jw_malloc_destroy(jw_malloc_iface_t *mahndl);
 
-
-LIBJWCXX_DECL_INTERFACE(_jw_malloc_iface_t) {
-    LIBJWCXX_INTERFACE_DECL_DTOR(_jw_malloc_iface_t);
-    LIBJWCXX_INTERFACE_DECL_METHOD(_reset, int);
-    LIBJWCXX_INTERFACE_DECL_METHOD(alloc, void*, jw_size_t size);
-    LIBJWCXX_INTERFACE_DECL_METHOD(dealloc, void, void *ptr, jw_size_t size);
-    LIBJWCXX_INTERFACE_DECL_METHOD(alloc_unlocked, void*, jw_size_t size);
-    LIBJWCXX_INTERFACE_DECL_METHOD(dealloc_unlocked, void, void *ptr, jw_size_t size);
-    LIBJWCXX_INTERFACE_DECL_METHOD(lock, int);
-    LIBJWCXX_INTERFACE_DECL_METHOD(unlock, int);
+JW_DECL_INTERFACE(_jw_malloc_iface_t) {
+    JW_IFACE_DTOR(_jw_malloc_iface_t);
+    JW_IFACE_METHOD(_reset, int);
+    JW_IFACE_METHOD(alloc, void *, jw_size_t size);
+    JW_IFACE_METHOD(dealloc, void, void *ptr, jw_size_t size);
+    JW_IFACE_METHOD(alloc_unlocked, void *, jw_size_t size);
+    JW_IFACE_METHOD(dealloc_unlocked, void, void *ptr, jw_size_t size);
+    JW_IFACE_METHOD(lock, int);
+    JW_IFACE_METHOD(unlock, int);
 };
 
 typedef union {

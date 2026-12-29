@@ -8,6 +8,7 @@
 #include <jwcxx/vector.hxx>
 #include <jwcxx/array.hxx>
 #include <utility>
+#include <jwobj/registry.hxx>
 
 namespace jwheap {
 struct malloc_handle {
@@ -39,6 +40,10 @@ public:
 
     _jw_malloc_chunk *_free_list_head() const JW_NOEXCEPT {
         return _jw_malloc_free_head_chunk(m_alloc_p);
+    }
+
+    const jwcxx::type_info *__get_rtti() noexcept {
+        return jw_iface_get_rtti(m_alloc_p);
     }
 };
 
@@ -143,6 +148,10 @@ int main() {
     }
 
     mahndl->_reset();
+
+    auto *tip = mahndl.__get_rtti();
+    JW_PANIC_IF(!tip || !tip->name());
+    jwstrm::cout->printf("%s\n", tip->name());
 
     return 0;
 }

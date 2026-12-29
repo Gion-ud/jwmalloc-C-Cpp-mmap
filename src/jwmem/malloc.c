@@ -7,6 +7,16 @@
 #include <jw/panic.h>
 #include <pthread.h>
 
+#include <jwobj/typereg.h>
+
+JW_REG_STATIC_TYPEID(jw_malloc_iface_t)
+
+static jwcxx_typereg_iface_t *g_regp = nullptr;
+
+__attribute__((constructor)) void _jw_malloc_reg_type() {
+    g_regp = jwcxx_get_global_registry();
+    g_regp->vtbl_p->add_type(g_regp, "jw_malloc_iface_t", jw_typeid_of(jw_malloc_iface_t), 0);
+}
 
 struct _jw_malloc_impl {
     jw_malloc_iface_t   ma_base;
@@ -94,6 +104,8 @@ jw_malloc_create(jw_size_t mem_size) JW_NOEXCEPT {
     auto _chunk_p = (_jw_malloc_chunk *)_heap_start_p;
 
     _alloc_p->ma_base.vtbl_p        = &_g_alloc_vtbl._base;
+    _g_alloc_vtbl._rtti_p           = g_regp->vtbl_p->lookup(g_regp, jw_typeid_of(jw_malloc_iface_t));
+
     _alloc_p->ma_heap_start_p       = _heap_start_p;
 //  _alloc_p->ma_heap_frontier_p    = _heap_start_p;
     _alloc_p->ma_heap_end_p         = _heap_start_p + mem_size;
@@ -109,6 +121,7 @@ jw_malloc_create(jw_size_t mem_size) JW_NOEXCEPT {
 
     return (jw_malloc_iface_t*)_alloc_p;
 }
+
 
 JWMALLOC_EXPORT void jw_malloc_destroy(jw_malloc_iface_t *mahndl) JW_NOEXCEPT {
     if (mahndl) mahndl->vtbl_p->_destroy(mahndl);   

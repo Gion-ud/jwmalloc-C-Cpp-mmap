@@ -5,8 +5,11 @@ CFLAGS = $(_CFLAGS) -std=c11
 CXXFLAGS = $(_CFLAGS) -std=c++14 -fno-rtti
 LDFLAGS = -s #-Wl,--trace
 
-INCLUDE = -Iinclude -Isrc -Iinclude-win32 \
-	-Ijwcxx/include -Ijwcxx/src -Ijwcxx/include-win32
+INCLUDE = -Iinclude -Isrc \
+	-Ijwcxx/jwcxx-core/include \
+	-Ijwcxx/jwstrm-core/include \
+	-Ijwcxx/jwcxx-utils/include \
+	-Ijwcxx/include-win32
 
 CXX_INCLUDE = -IC:/John_Wood/DevTools/etl/etl-20.49.0/include
 
@@ -18,7 +21,7 @@ BIN = bin
 LIB = lib
 LDLIB = -Llib -Ljwcxx/lib-win32
 LD_C_LIBS = -lmman -lz
-LD_CXX_LIBS = -lgcc -lgcc_s -lstdc++ -lfmt -ljwstrm1
+LD_CXX_LIBS = -lgcc -lgcc_s -lstdc++ -lfmt -ljwstrm1 -ljwcxx
 
 
 CC = gcc
